@@ -350,39 +350,148 @@
     .game.show,.phone-section.show{animation:none}
   }
 </style>
+<style>
+/* Christmas Eve: artwork, layout and accessible theme only. */
+:root{--card:#fff8eb;--cream:#faf0dd;--card-ink:#213a30;--sky2:#436d58;--gold:#f2cf83;--gold-d:#a87632;--red:#9e354b;--red-d:#823044;--green:#285e48;--green-d:#1c5640;--radius:23px;--shadow:0 24px 65px #030f0dcc}
+body{color:#fff5e0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 25% -15%,#3d614b 0,transparent 54%),radial-gradient(ellipse at 100% 65%,#4f3139 0,transparent 52%),linear-gradient(150deg,#162c25,#142721 55%,#1c2824);background-attachment:fixed;min-height:100svh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.21;background-image:radial-gradient(circle at 7px 9px,#fce7b2 0 1px,transparent 1.7px),radial-gradient(circle at 27px 36px,#f6f4d2 0 .75px,transparent 1.4px);background-size:83px 97px,123px 141px}
+.flake{opacity:.48}
+.wrap{max-width:1016px;padding:clamp(16px,4vh,40px) clamp(14px,3vw,26px) 26px}
+.festival-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;color:#f4deb0;font-size:.69rem;letter-spacing:.12em;font-weight:750}
+.festival-bar::before,.festival-bar::after{content:"";height:1px;flex:1;opacity:.42;background:linear-gradient(90deg,transparent,#dec48b)}
+.festival-bar::after{transform:scaleX(-1)}
+.festival-bar span:last-child{letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.invite-zone{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;position:relative;padding:0;border:1px solid #bd9e63;border-radius:27px;background:#f8edda;color:#243a30;box-shadow:var(--shadow)}
+.cover-art{position:relative;min-width:0;display:grid;place-items:center;min-height:520px;padding:23px;background:radial-gradient(ellipse at 50% 50%,#3c6751,#234937 60%,#18382d);color:#f3d799;overflow:hidden}
+.cover-art::before{content:"";position:absolute;inset:14px;border:1px solid #f5dca05a;border-radius:16px;pointer-events:none}
+.cover-art svg{display:block;width:min(100%,395px);max-height:460px;overflow:visible}
+.cover-meta{position:absolute;left:22px;right:22px;bottom:23px;display:flex;justify-content:space-between;color:#e1c88fbf;font-size:.62rem;letter-spacing:.14em;font-weight:800}
+.invite-card{min-width:0;align-self:center;text-align:left;padding:clamp(23px,4.7vw,57px);background:none;box-shadow:none;border-radius:0}
+.invite-eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:#813a46;font-weight:800;font-size:.72rem;letter-spacing:.18em}
+.invite-eyebrow::before{content:"✧";font-size:1rem;color:#9d6a2a}
+.invite-card h1{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-size:clamp(1.85rem,4.1vw,3.45rem);line-height:1.18;letter-spacing:-.035em;font-weight:750;color:#203b30;text-wrap:balance}
+.invite-card h1 em{display:block;color:#803648;font-style:normal}
+.howto{padding:0;margin:13px 0 20px;background:none;box-shadow:none;text-align:left;color:#485b4f;line-height:1.72;font-size:.9rem;font-weight:550}
+.howto b{color:#783144}
+.name-row{display:grid;grid-template-columns:45px minmax(0,1fr);align-items:center;gap:12px}
+.big-ball{width:43px;height:43px;margin:5px 0 0;background:radial-gradient(circle at 34% 26%,#ffb3b0,#a74759 44%,#6a263a 90%);box-shadow:0 4px 10px #6c283957,inset 0 0 0 1px #ffe0a779}
+.big-ball::before{width:12px;height:8px;top:-6px;border-radius:2px;background:linear-gradient(#fae6aa,#ac7932)}
+.big-ball span{font-size:.58rem;max-width:36px;text-shadow:0 1px 2px #642337}
+.name-label{display:block;color:#34493e;font-size:.74rem;font-weight:750;margin-bottom:5px}
+.name-input{margin:0;width:100%;min-height:46px;border:1px solid #c8b697;background:#fff9ed;border-radius:12px;padding:9px 12px;font-size:1rem;color:#234034}
+.name-input::placeholder{color:#6a7469;font-size:.82rem;font-weight:500}
+.go-btn,.unlock-btn{margin:15px 0 0;min-height:49px;background:linear-gradient(105deg,#2b5742,#174431);color:#fff5dc;border:1px solid #285740;box-shadow:0 5px 0 #16352a;border-radius:13px;font-size:1rem;padding:10px 16px;letter-spacing:.04em}
+.go-btn:active,.unlock-btn:active{box-shadow:0 2px 0 #16352a;transform:translateY(2px)}
+button:focus-visible,input:focus-visible{outline:3px solid #b47e35;outline-offset:3px}
+.game.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.tree-card{background:radial-gradient(ellipse at 50% 42%,#3e674e,#224b38 55%,#16382c);border:1px solid #b99d64;padding:16px 14px 0}
+.tree-scene{width:min(290px,100%);margin-top:6px}
+.tree-caption{color:#f7ead3;font-size:.82rem;padding-bottom:13px}
+.climb-status{font-size:.8rem;border:1px solid #edd7a45f;background:#203e33;color:#fff0d1}
+.climb-status b{font-size:inherit}
+.layer-rail{right:13px}
+.layer-rail .step,.score-strip .lamp{background:#263e35;border-color:#dbc28282;border-width:1px}
+.layer-rail .step{width:12px;height:12px}
+.score-strip .lamp{width:13px;height:13px}
+.ground{margin-inline:-14px;background:#fff2d9;height:23px}
+.ground::after{font-size:18px;top:-12px;letter-spacing:12px}
+.quiz-card{background:var(--card);border:1px solid #c6a873;margin:0;padding:clamp(15px,3.5vw,30px)}
+.q-count,.q-score{font-size:.82rem;padding:5px 10px}
+.q-count{background:#f2e4dc;color:#763446}.q-score{background:#e4eee4;color:#27513b}
+.progress{height:7px;background:#e7ddc9;margin:14px 0 16px}
+.progress>div{background:linear-gradient(90deg,#9b4053,#daa648)}
+.q-text{font-size:clamp(1.05rem,3.6vw,1.35rem);min-height:0}
+.opt{border:1px solid #d7c5a5;border-radius:13px;background:#fffdf8;font-size:1rem;padding:10px 13px;min-height:49px}
+.opt .tag{width:28px;height:28px;border:1px solid #d8c39b;background:#f5ebd8;color:#395745}
+.opt:hover:not(:disabled){background:#f3ead6}
+.feedback{font-size:.9rem}
+.result p{color:#43594b}
+.result .btn{box-shadow:0 4px 0 var(--red-d)}
+.result .btn.green{box-shadow:0 4px 0 var(--green-d)}
+.climb-ball{background:radial-gradient(circle at 32% 25%,#ec9c9e,#a63c53 50%,#662a3c 94%)}
+.climb-ball::before{background:linear-gradient(#f8dc99,#ae7b37)}
+.phone-section h2{font-family:"Songti SC","Noto Serif CJK SC",serif;color:#fff1d2}
+.phone-section>p{color:#e9dcc8}
+.phone{background:#222820;width:min(354px,100%);box-shadow:0 20px 65px #101711,0 0 0 2px #a18352}
+.screen{background:radial-gradient(ellipse at 50% 40%,#6b4b54,#35483c 62%,#263a33);height:clamp(470px,75svh,600px)}
+.lock-view{padding-inline:19px}
+.lock-view .statusbar{width:calc(100% + 38px);margin-inline:-19px}
+.lock-label{margin-top:22px}
+.lock-icon{margin-top:27px}
+.unlock-btn{color:#28342c;background:#f2dca5;box-shadow:0 4px 0 #ad8648}
+.note-body img{object-fit:contain}
+footer{margin-top:20px;color:#e6d5b3;font-size:.72rem;letter-spacing:.08em;font-weight:600}
+@media(max-width:690px){
+ .wrap{max-width:510px}.invite-zone,.game.show{grid-template-columns:minmax(0,1fr)}
+ .cover-art{min-height:0;padding:10px 20px 21px;height:clamp(200px,35svh,270px)}
+ .cover-art::before{inset:9px}.cover-art svg{height:100%;width:min(90%,340px)}
+ .cover-meta{left:17px;right:17px;bottom:15px;font-size:.56rem}
+ .invite-card{padding:22px 20px 24px}
+ .invite-eyebrow{margin-bottom:9px}
+ .invite-card h1{font-size:clamp(1.7rem,8vw,2.3rem);line-height:1.14}
+ .howto{margin:9px 0 14px;font-size:.85rem}
+ .game.show{gap:11px}.tree-scene{width:min(202px,67vw)}
+ .tree-card{padding-top:10px}.tree-caption{padding:5px 3px 8px}.layer-rail{top:44px;bottom:53px}
+ .score-strip{padding:5px 3px 1px}.score-strip .lamp{width:10px;height:10px}
+ .ground{height:18px}.ground::after{font-size:16px;top:-9px}
+ .climb-ball{width:40px;height:40px;margin-left:-20px}.climb-ball span{font-size:.63rem;max-width:34px}
+ .quiz-card{padding:14px}.options{gap:8px}.q-text{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.confetti{display:none}.flake{display:none}.game.show,.phone-section.show{animation:none}.opt,.progress>div,.star-glow,.star-shape,.bulb{transition:none}}
+  .tree-card .star-shape{fill:#907b57;stroke:#e1c593;stroke-width:1.65}
+  .tree-card.lit .star-shape{fill:#ffe49d;stroke:#fff2c4;filter:drop-shadow(0 0 7px #f2cb74)}
+  .tree-card .bulb{fill:#507660}
+  .tree-card .bulb.on-r{fill:#df8b92}.tree-card .bulb.on-y{fill:#ffe095}.tree-card .bulb.on-b{fill:#d7e9db}
+  .tree-card .bulb.on-p{fill:#edabb2}.tree-card .bulb.on-g{fill:#b8d494}
+  .tree-card.lit .bulb{filter:drop-shadow(0 0 4px #edc784)}
+</style>
 </head>
 <body>
 <div class="snow-layer" id="snow" aria-hidden="true"></div>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <div class="wrap">
+  <div class="festival-bar" aria-hidden="true"><span>HOLIDAY EDITION</span><span>·</span><span>12 / 25</span></div>
 
   <!-- ======== Start / invite screen (like the reference) ======== -->
   <section class="invite-zone" id="startScreen" aria-label="邀请页">
-    <div class="invite-card">
-      <div class="polaroid" aria-hidden="true">
-        <div class="room">
-          <svg viewBox="0 0 120 130" role="img" aria-label="小圣诞树">
-            <path d="M60 6 L70 24 L60 20 L74 40 L62 34 L80 58 L64 52 L86 82 L34 82 L56 52 L40 58 L58 34 L46 40 L60 20 L50 24 Z" fill="#2ea36b"/>
-            <rect x="54" y="82" width="12" height="12" rx="3" fill="#8a5a2b"/>
-            <path d="M60 0 L63 7 L70 8 L65 12 L66 19 L60 15 L54 19 L55 12 L50 8 L57 7 Z" fill="#ffcf3f"/>
-            <circle cx="48" cy="46" r="4" fill="#ff5d6c"/><circle cx="70" cy="56" r="4" fill="#57c7ff"/>
-            <circle cx="52" cy="68" r="4" fill="#ffcf3f"/><circle cx="66" cy="36" r="4" fill="#ff8fab"/>
-          </svg>
-        </div>
-        <div class="cap">我的圣诞树 🎄</div>
-      </div>
-      <h1><span class="me">我</span> 邀请你爬上我的圣诞树 🎄</h1>
-      <div class="mood-pill">圣诞心情：爬到顶，点亮星星 ⭐</div>
+    <div class="cover-art" aria-hidden="true">
+      <svg viewBox="0 0 400 415" fill="none" role="presentation">
+        <defs>
+          <radialGradient id="artHalo"><stop stop-color="#ffdf8d" stop-opacity=".45"/><stop offset="1" stop-color="#ffdf8d" stop-opacity="0"/></radialGradient>
+          <linearGradient id="artPine" x1="95" y1="105" x2="309" y2="336" gradientUnits="userSpaceOnUse"><stop stop-color="#8eae82"/><stop offset=".52" stop-color="#4b7a5f"/><stop offset="1" stop-color="#214935"/></linearGradient>
+          <linearGradient id="artMetal" x1="160" y1="62" x2="239" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#fff3c2"/><stop offset="1" stop-color="#d69445"/></linearGradient>
+          <radialGradient id="artRed" cx=".32" cy=".23" r=".82"><stop stop-color="#f8a4a4"/><stop offset="1" stop-color="#8d2e45"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="227" r="177" fill="url(#artHalo)"/>
+        <g stroke="#edcf88" opacity=".46">
+          <path d="M60 315V196a140 140 0 0 1 280 0v119"/><path d="M49 319V197a151 151 0 0 1 302 0v122" stroke-dasharray="2 6"/>
+          <path d="M71 117h16m-8-8v16 M318 139h16m-8-8v16 M85 243h12m-6-6v12 M300 220h16m-8-8v16 M113 174h10m-5-5v10 M282 103h12m-6-6v12"/>
+        </g>
+        <g fill="#f8df9d"><circle cx="105" cy="137" r="2"/><circle cx="139" cy="109" r="2"/><circle cx="268" cy="158" r="2"/><circle cx="294" cy="175" r="2"/><circle cx="109" cy="268" r="2"/><circle cx="288" cy="263" r="2"/><circle cx="73" cy="198" r="2"/><circle cx="334" cy="189" r="2"/></g>
+        <ellipse cx="200" cy="347" rx="139" ry="16" fill="#d6bc7c" opacity=".18"/>
+        <path d="M190 299h20l2 44h-24z" fill="#94724c" stroke="#ddbd78"/>
+        <g fill="url(#artPine)" stroke="#c2bd84" stroke-width="1.05" stroke-linejoin="round">
+          <path d="M200 105c-27 47-46 65-60 77 16 2 28-1 32-3-16 26-36 45-60 62 11 4 29 2 38 0-15 26-39 51-68 70 26 10 48 7 68-1 17 15 86 16 103 0 16 8 43 12 65 1-30-18-54-44-69-70 10 2 26 4 39 0-23-17-43-37-60-62 7 3 18 5 32 3-19-15-40-42-60-77Z"/>
+          <path d="M157 174q43 22 86 1M126 237q72 31 148 0M92 304q104 31 216 0" opacity=".55" fill="none"/>
+        </g>
+        <path d="M157 171q42 23 88 11m-114 49q65 38 131 33m-155 29q80 37 184 20" stroke="#f1d48b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <path d="m200 70 7 16 18 2-14 12 4 18-15-9-16 9 4-18-13-12 18-2Z" fill="url(#artMetal)" stroke="#fff0b8" stroke-width="1.5"/>
+        <g stroke="#ffe3a4" stroke-width="1"><circle cx="176" cy="182" r="8" fill="url(#artRed)"/><circle cx="220" cy="199" r="8" fill="#e7bf72"/><circle cx="157" cy="235" r="9" fill="#e7bf72"/><circle cx="235" cy="242" r="10" fill="url(#artRed)"/><circle cx="191" cy="273" r="9" fill="url(#artRed)"/><circle cx="135" cy="290" r="7" fill="#e7bf72"/><circle cx="254" cy="297" r="8" fill="#e7bf72"/></g>
+        <g stroke="#f4d194" stroke-width="1.4" stroke-linejoin="round"><rect x="116" y="326" width="35" height="22" rx="2" fill="#964958"/><path d="M132 326v22m-16-14h35m-19-8q-13-1-10-8 6-1 10 8 6-9 11-8 2 6-11 8"/><rect x="255" y="330" width="28" height="18" rx="2" fill="#738365"/><path d="M268 330v18m-13-11h28"/></g>
+      </svg>
+      <div class="cover-meta"><span>CHRISTMAS EVE</span><span>✦  NO. 025</span></div>
     </div>
-    <div class="envelope" aria-hidden="true"></div>
-    <div class="big-ball" aria-hidden="true"><span id="bigBallName">圣诞球</span></div>
-
-    <p class="howto">回答 <b>10 道</b>关于我的题，每题二选一。每答对一题，你的圣诞球就往上挂 <b>一层</b>；一共挂满 <b>8 层</b>爬到树顶，星星就会亮起来！</p>
-
-    <label class="hidden" for="nameInput">写在圣诞球上的名字</label>
-    <input class="name-input" id="nameInput" type="text" maxlength="8" placeholder="写在圣诞球上的名字" autocomplete="off" />
-    <button class="go-btn" id="startBtn" type="button">冲 🎄</button>
+    <div class="invite-card">
+      <p class="invite-eyebrow">一封圣诞邀请</p>
+      <h1>邀请你爬上<em>我的圣诞树</em></h1>
+      <p class="howto"><b>10 道</b>关于我的二选一。答对一题，你的圣诞球就挂高一层。集满 <b>8 层</b>，一起点亮树顶的星星。</p>
+      <div class="name-row">
+        <div class="big-ball" aria-hidden="true"><span id="bigBallName">圣诞球</span></div>
+        <div><label class="name-label" for="nameInput">给你的圣诞球写个名字</label><input class="name-input" id="nameInput" type="text" maxlength="8" placeholder="填名字，也可以留空" autocomplete="off" /></div>
+      </div>
+      <button class="go-btn" id="startBtn" type="button">开始爬树 <span aria-hidden="true">↗</span></button>
+    </div>
   </section>
 
   <!-- ======== Game: climbing tree + quiz, stacked vertically ======== -->
@@ -390,30 +499,74 @@
     <section class="tree-card" id="treeCard" aria-label="圣诞树">
       <span class="climb-status" id="climbStatus" aria-live="polite">圣诞球在树下 · 已爬 <b>0</b> / 8 层</span>
       <div class="tree-scene">
-        <svg viewBox="0 0 340 380" role="img" aria-label="卡通圣诞树">
-          <circle class="star-glow" cx="170" cy="42" r="46" fill="#ffdf6b" opacity="0.55"/>
-          <circle class="star-glow" cx="170" cy="42" r="26" fill="#ffe98a"/>
-          <path class="star-shape" d="M170 8 L182 32 L208 34 L188 50 L195 75 L170 61 L145 75 L152 50 L132 34 L158 32 Z" stroke-linejoin="round"/>
-          <rect x="156" y="318" width="28" height="34" rx="7" fill="#8a5a2b"/>
-          <path d="M170 52 C150 92 118 118 92 132 C140 140 200 140 248 132 C222 118 190 92 170 52Z" fill="#2ea36b"/>
-          <path d="M170 118 C144 168 102 200 66 218 C128 230 212 230 274 218 C238 200 196 168 170 118Z" fill="#35b877"/>
-          <path d="M170 192 C138 252 84 288 40 308 C116 326 224 326 300 308 C256 288 202 252 170 192Z" fill="#2ea36b"/>
-          <path d="M118 122 q14 10 28 2 q12 10 26 3 q14 8 28-1 q13 8 24-2 l-6 12 q-52 8 -106 -2 Z" fill="#ffffff" opacity=".9"/>
-          <path d="M84 206 q16 12 32 2 q14 12 30 3 q16 10 32-1 q15 10 28-2 q12 9 22 0 l-4 14 q-66 10 -136 -2 Z" fill="#ffffff" opacity=".9"/>
-          <path d="M58 296 q18 13 36 2 q16 13 34 3 q18 11 36-1 q17 11 32-2 q14 10 26-1 l-4 13 q-78 12 -156 -1 Z" fill="#ffffff" opacity=".9"/>
-          <path d="M96 150 Q170 178 244 150" fill="none" stroke="#ffcf3f" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
-          <path d="M74 236 Q170 268 266 236" fill="none" stroke="#ff8fab" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
-          <circle class="bulb" data-bulb cx="140" cy="105" r="9"/>
-          <circle class="bulb" data-bulb cx="205" cy="112" r="9"/>
-          <circle class="bulb" data-bulb cx="170" cy="140" r="9"/>
-          <circle class="bulb" data-bulb cx="112" cy="185" r="10"/>
-          <circle class="bulb" data-bulb cx="228" cy="188" r="10"/>
-          <circle class="bulb" data-bulb cx="168" cy="212" r="10"/>
-          <circle class="bulb" data-bulb cx="88" cy="262" r="11"/>
-          <circle class="bulb" data-bulb cx="252" cy="262" r="11"/>
-          <circle class="bulb" data-bulb cx="140" cy="288" r="11"/>
-          <circle class="bulb" data-bulb cx="205" cy="292" r="11"/>
-        </svg>
+        <svg viewBox="0 0 340 380" role="img" aria-label="点缀着金色缎带和酒红挂饰的圣诞树">
+  <defs>
+    <linearGradient id="spruceLight" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b1c196"/><stop offset=".32" stop-color="#709a78"/><stop offset=".69" stop-color="#3d7157"/><stop offset="1" stop-color="#285143"/>
+    </linearGradient>
+    <linearGradient id="spruceDark" x1="0" y1="0" x2="1" y2=".9" gradientUnits="objectBoundingBox">
+      <stop stop-color="#89a482"/><stop offset=".48" stop-color="#477259"/><stop offset="1" stop-color="#234235"/>
+    </linearGradient>
+    <linearGradient id="ribbonThread" x1="0" y1="0" x2="1" y2=".5" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a97746"/><stop offset=".46" stop-color="#ffe6a5"/><stop offset="1" stop-color="#b88a54"/>
+    </linearGradient>
+    <radialGradient id="ornamentWine" cx=".30" cy=".25" r=".82">
+      <stop stop-color="#e9a0a3"/><stop offset=".45" stop-color="#b45664"/><stop offset="1" stop-color="#732940"/>
+    </radialGradient>
+    <radialGradient id="ornamentGold" cx=".30" cy=".24" r=".83">
+      <stop stop-color="#fff2b8"/><stop offset=".45" stop-color="#ebbc6c"/><stop offset="1" stop-color="#9c613d"/>
+    </radialGradient>
+    <radialGradient id="gameStarLight"><stop stop-color="#ffdc89" stop-opacity=".8"/><stop offset="1" stop-color="#ffdc89" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="none" stroke="#e3c890" opacity=".56" stroke-linecap="round">
+    <path d="M60 99v14m-7-7h14M277 93v12m-6-6h12M32 186v13m-7-7h14M308 210v14m-7-7h14M45 273v8m-4-4h8M290 265v11m-6-6h12" />
+    <g fill="#cdb88a" stroke="none"><circle cx="86" cy="74" r="1.6"/><circle cx="256" cy="79" r="1.2"/><circle cx="46" cy="141" r="1.7"/><circle cx="287" cy="148" r="1.4"/><circle cx="58" cy="224" r="1.2"/><circle cx="284" cy="245" r="1.8"/><circle cx="24" cy="258" r="1.2"/><circle cx="321" cy="264" r="1.7"/></g>
+  </g>
+  <ellipse cx="170" cy="346" rx="129" ry="13" fill="#132f28" opacity=".62"/>
+  <path d="M159 309h21l5 34q-15 6-29 0z" fill="#906545" stroke="#b98b5a" stroke-width="1.2"/>
+  <g stroke="#c0c59a" stroke-opacity=".47" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="url(#spruceDark)" d="M169 192c-30 45-66 71-125 98l21 1-18 12q28 4 53-4l-12 13q23 5 54-3l-10 11q53 16 77-5l-5 7q29 3 52-11l-4 7q30-1 43-15l-7-1 19-6c-62-23-101-67-138-104z"/>
+    <path fill="url(#spruceLight)" d="M169 146c-26 46-55 75-105 98l16 1-11 9q23 2 45-7l-9 13q25 3 48-8l-5 11q49 13 65-6l-3 8q26 0 44-13l-2 8q21-4 30-15l-11-3c-46-30-75-61-102-96z"/>
+    <path fill="url(#spruceDark)" d="M170 104c-24 40-53 65-88 85l15-1-8 8q16 3 37-7l-5 12q21 5 43-8l-4 10q33 8 55-7l-3 7q34-4 48-15c-37-22-62-52-90-84z"/>
+    <path fill="url(#spruceLight)" d="M170 55c-17 36-39 57-63 74l12-2-6 9q15 2 33-8l-3 11q14 1 30-8l-1 8q43-1 60-12c-27-16-46-45-62-72z"/>
+  </g>
+  <g fill="none" stroke="#d5d4aa" stroke-width="1.15" stroke-linecap="round" opacity=".43">
+    <path d="M146 115q13-7 19-17m23 25q-9-6-13-12M115 174q20-5 31-20m43 13q13 13 29 15m-66 9q13-7 19-16M101 228q23-8 37-22m89 13q13 15 27 18m-95 10q15-7 24-18M74 285q24-6 37-21m119 3q16 16 35 23m-130 11q19-8 26-20m34 21q15-8 19-19"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M123 128q39 24 87-6M99 177q46 40 143 10M78 230q67 46 187 19M56 289q86 48 233 13" stroke="#473f2e" stroke-opacity=".54" stroke-width="4.7"/>
+    <path d="M123 128q39 24 87-6M99 177q46 40 143 10M78 230q67 46 187 19M56 289q86 48 233 13" stroke="url(#ribbonThread)" stroke-width="2.4"/>
+  </g>
+  <g stroke="#ffe5b3" stroke-width=".9">
+    <path d="M203 143v7m-58 23v8m73 33v9m-77 21v9m80 26v7m-108-10v8m63 13v8m73-8v7" stroke="#e9ca91" stroke-width="1.3"/>
+    <circle cx="203" cy="155" r="6" fill="url(#ornamentWine)"/>
+    <circle cx="145" cy="186" r="6.5" fill="url(#ornamentGold)"/>
+    <circle cx="218" cy="230" r="7.5" fill="url(#ornamentGold)"/>
+    <circle cx="141" cy="259" r="7.8" fill="url(#ornamentWine)"/>
+    <circle cx="221" cy="292" r="7.3" fill="url(#ornamentWine)"/>
+    <circle cx="113" cy="290" r="6.5" fill="url(#ornamentGold)"/>
+    <circle cx="176" cy="310" r="6" fill="url(#ornamentGold)"/>
+    <circle cx="249" cy="309" r="6.5" fill="url(#ornamentGold)"/>
+  </g>
+  <g fill="#fae4a8" opacity=".86">
+    <circle cx="127" cy="148" r="2"/><circle cx="174" cy="142" r="1.8"/><circle cx="159" cy="163" r="2"/>
+    <circle cx="199" cy="183" r="1.8"/><circle cx="237" cy="180" r="1.5"/><circle cx="104" cy="201" r="1.8"/>
+    <circle cx="112" cy="228" r="2"/><circle cx="150" cy="224" r="1.9"/><circle cx="193" cy="247" r="2"/>
+    <circle cx="252" cy="244" r="2"/><circle cx="171" cy="262" r="2"/><circle cx="92" cy="261" r="1.8"/>
+    <circle cx="83" cy="298" r="2"/><circle cx="132" cy="309" r="1.8"/><circle cx="203" cy="306" r="2"/><circle cx="273" cy="290" r="1.8"/>
+  </g>
+  <g fill="#537c64" stroke="#d8ca91" stroke-width="1.05">
+    <circle class="bulb" data-bulb cx="152" cy="113" r="5"/><circle class="bulb" data-bulb cx="191" cy="118" r="5"/>
+    <circle class="bulb" data-bulb cx="174" cy="154" r="5"/><circle class="bulb" data-bulb cx="119" cy="183" r="5.4"/>
+    <circle class="bulb" data-bulb cx="223" cy="183" r="5.4"/><circle class="bulb" data-bulb cx="171" cy="205" r="5.8"/>
+    <circle class="bulb" data-bulb cx="99" cy="244" r="5.8"/><circle class="bulb" data-bulb cx="244" cy="249" r="5.8"/>
+    <circle class="bulb" data-bulb cx="134" cy="288" r="6"/><circle class="bulb" data-bulb cx="193" cy="282" r="6"/>
+  </g>
+  <circle class="star-glow" cx="170" cy="43" r="68" fill="url(#gameStarLight)"/>
+  <circle class="star-glow" cx="170" cy="43" r="34" fill="url(#gameStarLight)"/>
+  <path class="star-shape" fill="#907b57" stroke="#e1c593" stroke-width="1.65" stroke-linejoin="round" d="M170 16l7.9 16.9 18.4 2.4-13.6 12.8 3.6 18.3-16.3-9-16.3 9 3.6-18.3-13.6-12.8 18.4-2.4z"/>
+  <path d="M170 22v31m0-11 20-5m-20 5-20-5m20 5 12 18m-12-18-12 18" fill="none" stroke="#fff0b6" opacity=".35" stroke-width=".9"/>
+</svg>
         <div class="climb-ball" id="climbBall"><span id="climbBallName">圣诞球</span></div>
         <div class="layer-rail" id="layerRail" aria-hidden="true"></div>
       </div>
@@ -514,7 +667,7 @@
     </div>
   </section>
 
-  <footer>🎅 圣诞快乐 · Merry Christmas 🎁</footer>
+  <footer>✧　圣诞快乐 · MERRY CHRISTMAS　✧</footer>
 </div>
 
 <script>
